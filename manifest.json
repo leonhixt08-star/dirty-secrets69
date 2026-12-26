@@ -1,0 +1,20 @@
+{
+  "name": "DIRTY SECRETS — Das Spiel für zwei",
+  "short_name": "Dirty Secrets",
+  "description": "Das freche Geheimnisspiel für zwei. Privat, kostenlos und offline spielbar.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10070d",
+  "theme_color": "#10070d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
