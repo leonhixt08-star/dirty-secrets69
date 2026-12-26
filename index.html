@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DIRTY SECRETS">
+<link rel="manifest" href="manifest.json">
+<title>DIRTY SECRETS</title>
+<style>
+:root{--bg:#10070d;--panel:#1b0c16;--pink:#ff3d91;--gold:#e7c77b;--muted:#c5aeb9;--line:#4a2038}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#391229 0,#10070d 55%);color:#fff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:560px;margin:auto;padding:22px 0 36px}.brand{text-align:center;margin:14px 0 24px}.brand small{letter-spacing:.42em;color:var(--gold);font-size:11px}.brand h1{font-size:clamp(34px,10vw,52px);line-height:1;margin:8px 0;color:#fff;letter-spacing:.04em;text-shadow:0 0 24px #ff3d9166}.brand h1 span{color:var(--pink)}.tag{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#24101d,#160a12);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 14px 35px #0005}
+h2{font-size:17px;margin:0 0 13px;color:var(--gold)}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
+input,select,textarea{width:100%;background:#10070d;color:#fff;border:1px solid #63304c;border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:75px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #69304f;background:#1a0b14;color:#e8cbd9;padding:10px 13px;border-radius:999px;font-size:13px}.chip.active{background:var(--pink);border-color:var(--pink);color:#190812;font-weight:800}
+button{cursor:pointer;border:0;font:inherit}.primary{width:100%;padding:16px;border-radius:15px;background:linear-gradient(100deg,#ff3d91,#d51b70);color:white;font-weight:900;letter-spacing:.08em;box-shadow:0 8px 25px #ff3d9133;margin-top:12px}.secondary{background:#2a1220;color:var(--gold);border:1px solid #70405a;border-radius:12px;padding:11px 14px;font-weight:700}.quiet{background:transparent;color:var(--muted);padding:10px}
+.hidden{display:none!important}.card{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px 20px;background:linear-gradient(150deg,#35132a,#1a0a15);border:1px solid #a34a78;border-radius:24px;box-shadow:inset 0 0 45px #ff3d9110,0 20px 50px #0007;margin:18px 0}.card .kind{color:var(--gold);font-size:12px;letter-spacing:.25em;text-transform:uppercase}.card .prompt{font-size:clamp(24px,6vw,32px);font-weight:850;line-height:1.2;margin:22px 0}.card .level{color:var(--muted);font-size:12px}.turn{text-align:center;color:var(--muted);font-size:14px}.turn strong{color:var(--pink)}.actions{display:flex;gap:9px}.actions button{flex:1}.small{font-size:12px;color:var(--muted);line-height:1.5}.entry{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #462035;padding:10px 0}.entry span{flex:1;font-size:14px}.entry button{color:#ff8cba;background:transparent;font-size:18px}.foot{text-align:center;color:#8f7181;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body><main>
+<header class="brand"><small>THE ADULT PARTY GAME</small><h1>DIRTY <span>SECRETS</span></h1><div class="tag">Frech. Mutig. Zusammen lachen.</div></header>
+<section id="setup">
+ <div class="panel">
+  <h2>Wer spielt?</h2>
+  <div class="row"><div><label>Spieler 1</label><input id="p1" maxlength="18" value="Spieler 1"></div><div><label>Spieler 2</label><input id="p2" maxlength="18" value="Spieler 2"></div></div>
+ </div>
+ <div class="panel"><h2>Spielmodus</h2><div class="chips" id="modes">
+  <button class="chip active" data-value="Mix">Mix</button><button class="chip" data-value="Wahrheit">Wahrheit</button><button class="chip" data-value="Challenge">Challenge</button>
+ </div><label>Mut-Level</label><div class="chips" id="levels">
+  <button class="chip active" data-value="Flirty">Flirty</button><button class="chip" data-value="Frech">Frech</button><button class="chip" data-value="Mutig">Mutig</button><button class="chip" data-value="Intensiv">Intensiv</button>
+ </div><p class="small">Jede Person darf jederzeit passen. Respekt geht vor – Joker sind erlaubt. Alkohol ist keine Pflicht.</p>
+ <button class="primary" id="start">SPIEL STARTEN</button></div>
+ <div class="panel"><h2>Eigene Karten</h2><p class="small">Erstelle eigene Fragen oder Aufgaben. Sie bleiben auf diesem Gerät gespeichert.</p><button class="secondary" id="openEditor">Karten bearbeiten</button></div>
+</section>
+<section id="game" class="hidden">
+ <div class="turn" id="turn"></div>
+ <div class="card"><div class="kind" id="kind">DIRTY SECRET</div><div class="prompt" id="prompt">Bereit?</div><div class="level" id="cardLevel"></div></div>
+ <div class="actions"><button class="secondary" id="pass">Passen / Joker</button><button class="primary" id="next">NÄCHSTE KARTE</button></div>
+ <button class="quiet" id="back">← Zurück zum Start</button>
+</section>
+<section id="editor" class="hidden">
+ <div class="panel"><h2>Eigene Karte hinzufügen</h2><label>Text der Karte</label><textarea id="newText" maxlength="220" placeholder="Schreib deine Frage oder Aufgabe …"></textarea><label>Art</label><select id="newType"><option>Wahrheit</option><option>Challenge</option></select><label>Mut-Level</label><select id="newLevel"><option>Flirty</option><option>Frech</option><option>Mutig</option><option>Intensiv</option></select><button class="primary" id="addCard">KARTE SPEICHERN</button></div>
+ <div class="panel"><h2>Deine Karten</h2><div id="customList" class="small">Noch keine eigenen Karten.</div><button class="secondary" id="editorBack">Fertig</button></div>
+</section>
+<div class="foot">DIRTY SECRETS · Spielt fair und nur so weit, wie es sich für beide gut anfühlt.</div>
+</main>
+<script>
+const defaults=[
+["Was war dein erster Eindruck von der anderen Person?","Wahrheit","Flirty"],
+["Welche kleine Geste findest du überraschend attraktiv?","Wahrheit","Flirty"],
+["Verrate ein harmloses Geheimnis, das kaum jemand kennt.","Wahrheit","Frech"],
+["Was war dein peinlichster Flirt-Moment?","Wahrheit","Frech"],
+["Beschreibe dein perfektes Date in drei Sätzen.","Wahrheit","Mutig"],
+["Welche Eigenschaft bringt dich sofort aus dem Konzept?","Wahrheit","Mutig"],
+["Halte 10 Sekunden intensiven Blickkontakt.","Challenge","Flirty"],
+["Mach der anderen Person ein ehrliches Kompliment.","Challenge","Flirty"],
+["Erfinde einen völlig übertriebenen Anmachspruch.","Challenge","Frech"],
+["Stell eine Frage, die du dich bisher nicht getraut hast zu stellen.","Challenge","Frech"],
+["Erzähle von einem Moment, in dem du richtig mutig warst.","Wahrheit","Mutig"],
+["Lass die andere Person deinen nächsten Gesprächs-Titel bestimmen.","Challenge","Mutig"],
+["Was würdest du gern einmal ausprobieren, hast dich aber noch nicht getraut?","Wahrheit","Intensiv"],
+["Sag offen, was du an der Ausstrahlung der anderen Person spannend findest.","Challenge","Intensiv"]
+].map((x,i)=>({id:"d"+i,text:x[0],type:x[1],level:x[2]}));
+let mode="Mix",level="Flirty",players=["Spieler 1","Spieler 2"],turn=0,current=null,used=[];
+const $=id=>document.getElementById(id);
+function choose(group,val){document.querySelectorAll(`#${group} .chip`).forEach(b=>b.classList.toggle("active",b.dataset.value===val));}
+$("modes").addEventListener("click",e=>{if(e.target.dataset.value){mode=e.target.dataset.value;choose("modes",mode)}});
+$("levels").addEventListener("click",e=>{if(e.target.dataset.value){level=e.target.dataset.value;choose("levels",level)}});
+function custom(){try{return JSON.parse(localStorage.getItem("ds_custom")||"[]")}catch{return []}}
+function saveCustom(a){localStorage.setItem("ds_custom",JSON.stringify(a))}
+function allCards(){return defaults.concat(custom())}
+function start(){players=[$("p1").value.trim()||"Spieler 1",$("p2").value.trim()||"Spieler 2"];turn=0;used=[];$("setup").classList.add("hidden");$("editor").classList.add("hidden");$("game").classList.remove("hidden");draw()}
+function draw(){let pool=allCards().filter(c=>(mode==="Mix"||c.type===mode)&&(c.level===level)&&!used.includes(c.id));if(!pool.length){pool=allCards().filter(c=>(mode==="Mix"||c.type===mode)&&!used.includes(c.id));}
+ if(!pool.length){$("kind").textContent="ALLE KARTEN GESPIELT";$("prompt").textContent="Stark! Ihr habt den Stapel durchgespielt."; $("cardLevel").textContent="Startet eine neue Runde für frische Karten.";current=null;return}
+ current=pool[Math.floor(Math.random()*pool.length)];used.push(current.id);$("turn").innerHTML="Jetzt bist du dran, <strong>"+escapeHtml(players[turn])+"</strong>";$("kind").textContent=current.type.toUpperCase();$("prompt").textContent=current.text;$("cardLevel").textContent="LEVEL · "+current.level}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("start").onclick=start;$("next").onclick=()=>{turn=1-turn;draw()};$("pass").onclick=()=>{turn=1-turn;draw()};$("back").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};
+function showEditor(){$("setup").classList.add("hidden");$("game").classList.add("hidden");$("editor").classList.remove("hidden");renderCustom()}
+function renderCustom(){let a=custom();$("customList").innerHTML=a.length?a.map(c=>`<div class="entry"><span><b>${escapeHtml(c.type)} · ${escapeHtml(c.level)}</b><br>${escapeHtml(c.text)}</span><button aria-label="Löschen" data-id="${c.id}">×</button></div>`).join(""):"Noch keine eigenen Karten.";document.querySelectorAll("#customList button").forEach(b=>b.onclick=()=>{saveCustom(custom().filter(c=>c.id!==b.dataset.id));renderCustom()})}
+$("openEditor").onclick=showEditor;$("editorBack").onclick=()=>{$("editor").classList.add("hidden");$("setup").classList.remove("hidden")};
+$("addCard").onclick=()=>{let t=$("newText").value.trim();if(!t){$("newText").focus();return}let a=custom();a.push({id:"c"+Date.now(),text:t,type:$("newType").value,level:$("newLevel").value});saveCustom(a);$("newText").value="";renderCustom()};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
